@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ivan Mustac — UI/UX Designer & Branding Specialist</title>
+  <meta name="description" content="Ivan Mustac — UI/UX Designer & Branding Specialist based in Sweden. Portfolio showcasing UI/UX, branding, and digital creative projects." />
+
+  <!-- Open Graph (dummy placeholders) -->
+  <meta property="og:title" content="Ivan Mustac — UI/UX Designer & Branding Specialist" />
+  <meta property="og:description" content="Designing experiences that feel human." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/og-cover.jpg" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root{
+      --ink: #0b1b3a;
+      --muted: #5c6c88;
+      --brand: #1e88ff;     /* primary blue */
+      --brand2:#6dd5ff;     /* light blue glow */
+      --card: #0f2553;
+      --bg: #f6f9ff;
+      --ring: rgba(30,136,255,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body{
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(900px 500px at 15% 5%, rgba(109,213,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 85% 15%, rgba(30,136,255,.18), transparent 55%),
+                  var(--bg);
+    }
+
+    /* Navbar */
+    .navbar{
+      backdrop-filter: blur(10px);
+      background: rgba(246,249,255,.7);
+      border-bottom: 1px solid rgba(12,30,60,.07);
+    }
+    .nav-link { color: var(--ink); opacity: .85; }
+    .nav-link:hover { opacity: 1; color: var(--brand); }
+    .btn-brand{
+      background: linear-gradient(135deg, var(--brand), #0b63f6);
+      border: none;
+      box-shadow: 0 10px 24px rgba(30,136,255,.25);
+    }
+    .btn-brand:hover{ filter: brightness(1.03); transform: translateY(-1px); }
+    .btn-outline-brand{
+      border-color: rgba(30,136,255,.35);
+      color: var(--brand);
+    }
+    .btn-outline-brand:hover{
+      background: rgba(30,136,255,.08);
+      border-color: rgba(30,136,255,.45);
+      color: #0b63f6;
+    }
+
+    /* Hero */
+    .hero{
+      padding-top: 7.5rem;
+      padding-bottom: 4rem;
+    }
+    .badge-soft{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.45rem .75rem;
+      border-radius: 999px;
+      background: rgba(30,136,255,.08);
+      border: 1px solid rgba(30,136,255,.18);
+      color: #0b63f6;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .headline{
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .lead{
+      color: var(--muted);
+    }
+    .glass{
+      border-radius: 1.25rem;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(12,30,60,.08);
+      box-shadow: 0 18px 60px rgba(12,30,60,.08);
+    }
+
+    /* Avatar */
+    .avatar{
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(12,30,60,.1);
+      box-shadow: 0 14px 40px rgba(12,30,60,.12);
+      background: linear-gradient(135deg, rgba(30,136,255,.14), rgba(109,213,255,.18));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(11,99,246,.7);
+      font-weight: 800;
+      font-size: 2rem;
+      user-select:none;
+    }
+    .avatar img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* Section titles */
+    .section{
+      padding: 4.25rem 0;
+    }
+    .section-title{
+      letter-spacing: -0.02em;
+    }
+    .section-subtitle{
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    /* Cards */
+    .card{
+      border: 1px solid rgba(12,30,60,.08);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 60px rgba(12,30,60,.06);
+    }
+    .card-hover:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 22px 70px rgba(12,30,60,.08);
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.35rem .6rem;
+      background: rgba(30,136,255,.08);
+      border: 1px solid rgba(30,136,255,.18);
+      color: #0b63f6;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .85rem;
+      margin: .2rem .25rem .2rem 0;
+      white-space: nowrap;
+    }
+
+    /* Project thumbnails */
+    .project-thumb{
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, rgba(30,136,255,.12), rgba(109,213,255,.18));
+      border-bottom: 1px solid rgba(12,30,60,.08);
+      border-top-left-radius: 1.25rem;
+      border-top-right-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .project-thumb img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* Carousel inside cards & modals */
+    .carousel-inner{
+      border-radius: 1.0rem;
+      overflow: hidden;
+      border: 1px solid rgba(12,30,60,.08);
+    }
+    .carousel-item img{
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+    @media (max-width: 576px){
+      .carousel-item img{ height: 260px; }
+    }
+
+    /* Footer */
+    footer{
+      padding: 2.5rem 0;
+      border-top: 1px solid rgba(12,30,60,.08);
+      color: var(--muted);
+    }
+
+    /* Small motion */
+    .lift { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top" style="letter-spacing:-0.02em;">
+        <span class="text-primary">Ivan</span> Mustac
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-sm btn-brand text-white lift" href="assets/cv/ivan-mustac-cv.pdf" target="_blank" rel="noreferrer">
+              <i class="bi bi-download me-1"></i> Download CV
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="badge-soft mb-3">
+            <i class="bi bi-stars"></i>
+            UI/UX Designer & Branding Specialist • Figma
+          </div>
+
+          <h1 class="display-4 fw-bold headline mb-3">
+            Designing experiences that feel human.
+          </h1>
+
+          <p class="lead mb-4">
+            Hi, I’m <span class="fw-semibold">Ivan Mustac</span>, a UI/UX Designer & Branding Specialist
+            transitioning from a long high-responsibility maritime career into digital design.
+            I create intuitive, human-centered interfaces and strong visual identities—from low-fi
+            explorations to high-fidelity prototypes in Figma.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-brand text-white lift px-4" href="#projects">
+              View Projects <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a class="btn btn-outline-brand lift px-4" href="#contact">
+              Contact Me
+            </a>
+          </div>
+
+          <div class="mt-4 d-flex flex-wrap align-items-center gap-2">
+            <span class="chip"><i class="bi bi-check2-circle"></i> User-centred design</span>
+            <span class="chip"><i class="bi bi-check2-circle"></i> Wireframes & prototypes</span>
+            <span class="chip"><i class="bi bi-check2-circle"></i> Branding & identity</span>
+            <span class="chip"><i class="bi bi-check2-circle"></i> Design systems</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="glass p-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar">
+                <img src="assets/img/profile.png" alt="Ivan Mustac portrait">
+              </div>
+              <div>
+                <h2 class="h4 fw-bold mb-1">Ivan Mustac</h2>
+                <p class="mb-0 text-secondary">UI/UX Designer & Branding Specialist</p>
+                <div class="mt-2 d-flex gap-2">
+                  <a class="btn btn-sm btn-outline-brand lift" href="https://www.linkedin.com/in/ivan-musta%C4%87" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                  <a class="btn btn-sm btn-outline-brand lift" href="#contact" aria-label="Email">
+                    <i class="bi bi-envelope"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.14);">
+                  <div class="fw-bold">3</div>
+                  <div class="text-secondary small">Featured projects</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.14);">
+                  <div class="fw-bold">Figma-first</div>
+                  <div class="text-secondary small">Prototyping & UI design</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-4" style="background: rgba(255,255,255,.75); border: 1px solid rgba(12,30,60,.08);">
+                  <div class="text-secondary small mb-1">Currently focused on</div>
+                  <div class="fw-semibold">
+                    UI/UX for digital products • Branding & visual identity • Creative experimental work
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-start g-4">
+        <div class="col-lg-5">
+          <h2 class="fw-bold section-title">About</h2>
+          <p class="section-subtitle">
+            I’m a UI/UX Designer and Branding Specialist based in Sweden, moving from a long career
+            as a Chief Officer in the maritime industry into digital design. I combine structured,
+            reliable thinking with curiosity and creativity—designing interfaces that feel clear,
+            considered, and human.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="card p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1"><i class="bi bi-compass me-1"></i> What I bring</div>
+                  <div class="text-secondary">
+                    A background in high-stakes maritime roles gives me clarity, calm decision-making,
+                    and attention to detail—skills I now apply to UX, visual systems, and collaboration.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1"><i class="bi bi-layers me-1"></i> How I work</div>
+                  <div class="text-secondary">
+                    I work end-to-end with Figma—moving from low-fi exploration to high-fi design,
+                    prototypes, and handoff-ready design systems and style guides.
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-4" style="background: rgba(255,255,255,.85); border: 1px solid rgba(12,30,60,.08);">
+                  <div class="fw-bold mb-1"><i class="bi bi-mortarboard me-1"></i> Currently studying</div>
+                  <div class="text-secondary">
+                    <strong>Digital Creative Program</strong> at Hyper Island, Sweden — focusing on UI/UX
+                    fundamentals, branding & visual identity, prototyping, storytelling, and project-based
+                    collaboration across creative roles.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- card -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section pt-0">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h2 class="fw-bold section-title mb-1">Skills & Tools</h2>
+          <p class="section-subtitle mb-0">A practical toolkit for UI/UX, branding, and digital creative work.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <div class="fw-bold mb-2"><i class="bi bi-bezier2 me-1"></i> UI/UX & Design</div>
+            <div class="d-flex flex-wrap">
+              <span class="chip">UI/UX design principles</span>
+              <span class="chip">User-centred design</span>
+              <span class="chip">Wireframing</span>
+              <span class="chip">Prototyping</span>
+              <span class="chip">High-fidelity UI</span>
+              <span class="chip">Interaction design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <div class="fw-bold mb-2"><i class="bi bi-palette me-1"></i> Branding & Storytelling</div>
+            <div class="d-flex flex-wrap">
+              <span class="chip">Branding & visual identity</span>
+              <span class="chip">Design systems & style guides</span>
+              <span class="chip">Visual storytelling</span>
+              <span class="chip">Layout & typography</span>
+              <span class="chip">Digital creativity</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <div class="fw-bold mb-2"><i class="bi bi-cpu me-1"></i> Tools & Strengths</div>
+            <div class="d-flex flex-wrap">
+              <span class="chip">Figma</span>
+              <span class="chip">Canva</span>
+              <span class="chip">Adobe Photoshop</span>
+              <span class="chip">TouchDesigner</span>
+              <span class="chip">Miro / FigJam</span>
+              <span class="chip">AI tools for ideation</span>
+              <span class="chip">Creative problem-solving</span>
+              <span class="chip">Structured thinking</span>
+              <span class="chip">Team collaboration</span>
+              <span class="chip">Adaptability & ownership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h2 class="fw-bold section-title mb-1">Experience & Education</h2>
+          <p class="section-subtitle mb-0">
+            A mix of design, branding, experimental creative work, and years of leadership at sea.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Education -->
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <h3 class="h5 fw-bold mb-3"><i class="bi bi-mortarboard me-1"></i> Education</h3>
+            <div class="mb-3">
+              <div class="fw-semibold">Hyper Island — Sweden</div>
+              <div class="text-secondary small mb-1">Digital Creative Program · 2025 – Present</div>
+              <ul class="text-secondary small mb-0">
+                <li>UI/UX design fundamentals, branding & visual identity</li>
+                <li>Prototyping, storytelling & digital strategy</li>
+                <li>Project-based learning with real-world briefs</li>
+                <li>Collaboration across visual, creative & strategic roles</li>
+              </ul>
+            </div>
+            <div>
+              <div class="fw-semibold">Maritime School Bakar — Croatia</div>
+              <div class="text-secondary small mb-0">Deck Officer Education</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design Experience -->
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <h3 class="h5 fw-bold mb-3"><i class="bi bi-brush me-1"></i> Design & UX Experience</h3>
+
+            <div class="mb-3">
+              <div class="fw-semibold">KickCapital — Rebranding Project</div>
+              <div class="text-secondary small mb-1">Branding Designer · Hyper Island Client Project</div>
+              <ul class="text-secondary small mb-0">
+                <li>Developed a complete brand book: logo usage, typography, color & identity guidelines.</li>
+                <li>Worked directly with the client to align visual language with business goals.</li>
+                <li>Designed concepts & applications in Figma for future website communication.</li>
+              </ul>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-semibold">Vibes — Event Discovery App (Stockholm)</div>
+              <div class="text-secondary small mb-1">UI/UX Designer · Team of 3</div>
+              <ul class="text-secondary small mb-0">
+                <li>Designed the full UI for a mobile app to discover events in Stockholm.</li>
+                <li>Created low-fi wireframes evolving into high-fi Figma prototypes.</li>
+                <li>Built an interactive prototype with linked screens and user flows.</li>
+                <li>Collaborated across research, ideation, and visual design.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="fw-semibold">Exploring Digital Creativity — Alien World Concept</div>
+              <div class="text-secondary small mb-1">Digital Designer · Team of 4</div>
+              <ul class="text-secondary small mb-0">
+                <li>Co-created an alien-themed digital world using mixed creative tools.</li>
+                <li>Worked with visuals from Photoshop, TouchDesigner, AR tools & SuperCollider sound.</li>
+                <li>Contributed to conceptual direction, visual environments & digital storytelling.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Experience -->
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <h3 class="h5 fw-bold mb-3"><i class="bi bi-compass-fill me-1"></i> Professional Experience</h3>
+            <div class="mb-2">
+              <div class="fw-semibold">Chief Officer (First Officer)</div>
+              <div class="text-secondary small mb-1">International Maritime Industry · 2022 – 2025</div>
+              <ul class="text-secondary small mb-0">
+                <li>Led operations & decision-making in complex, high-pressure environments.</li>
+                <li>Managed safety, coordination & execution of mission-critical tasks.</li>
+                <li>Worked with diverse, cross-cultural teams.</li>
+                <li>Brought structured thinking, reliability, and strong problem-solving skills.</li>
+              </ul>
+            </div>
+
+            <hr>
+
+            <div>
+              <div class="fw-semibold mb-1">Interests</div>
+              <div class="text-secondary small">
+                UI/UX & digital products · Branding · Digital creativity · Visual storytelling ·
+                Human-centred design.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h2 class="fw-bold section-title mb-1">Projects</h2>
+          <p class="section-subtitle mb-0">
+            Three selected works, each with multiple images and a short case study.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Project 1: Vibes -->
+        <div class="col-lg-4">
+          <div class="card h-100 lift card-hover">
+            <div class="project-thumb">
+              <img src="assets/img/project-1/cover.png" alt="Vibes event discovery app cover">
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-1">Vibes — Event Discovery App</h3>
+              <p class="text-secondary mb-3">
+                A mobile app concept that helps people in Stockholm discover current events happening nearby
+                through a clean, intuitive UI and clear user flows.
+              </p>
+              <div class="d-flex flex-wrap mb-3">
+                <span class="chip">UI/UX</span>
+                <span class="chip">Figma</span>
+                <span class="chip">Mobile app</span>
+                <span class="chip">Prototype</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-brand text-white lift" data-bs-toggle="modal" data-bs-target="#project1Modal">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: KickCapital -->
+        <div class="col-lg-4">
+          <div class="card h-100 lift card-hover">
+            <div class="project-thumb">
+              <img src="assets/img/project-2/cover.jpg" alt="KickCapital branding project cover">
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-1">KickCapital — Rebranding Project</h3>
+              <p class="text-secondary mb-3">
+                A full rebranding exercise for an investment company, including a complete brand book and
+                concepts for future website communication.
+              </p>
+              <div class="d-flex flex-wrap mb-3">
+                <span class="chip">Branding</span>
+                <span class="chip">Visual identity</span>
+                <span class="chip">Design system</span>
+                <span class="chip">Figma</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-brand text-white lift" data-bs-toggle="modal" data-bs-target="#project2Modal">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Alien World -->
+        <div class="col-lg-4">
+          <div class="card h-100 lift card-hover">
+            <div class="project-thumb">
+              <img src="assets/img/project-3/cover.jpg" alt="Alien world concept project cover">
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-1">Exploring Digital Creativity — Alien World</h3>
+              <p class="text-secondary mb-3">
+                An experimental, alien-themed digital world created with mixed tools—combining visuals,
+                sound, and interactive elements into one conceptual experience.
+              </p>
+              <div class="d-flex flex-wrap mb-3">
+                <span class="chip">Digital art</span>
+                <span class="chip">Concept design</span>
+                <span class="chip">TouchDesigner</span>
+                <span class="chip">Photoshop</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-brand text-white lift" data-bs-toggle="modal" data-bs-target="#project3Modal">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- row -->
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section pt-0">
+    <div class="container">
+      <div class="row g-3 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h2 class="h4 fw-bold mb-2">Let’s work together</h2>
+            <p class="text-secondary mb-4">
+              Have a project in mind? I’d love to hear about it and help design something clear,
+              modern, and human-centred—whether it’s an app, website, or a new brand identity.
+            </p>
+
+            <div class="d-grid gap-2">
+              <a class="btn btn-brand text-white lift" href="mailto:ivan.mustac@hyperisland.se">
+                <i class="bi bi-envelope me-1"></i> Email Me
+              </a>
+              <a class="btn btn-outline-brand lift" href="https://www.linkedin.com/in/ivan-musta%C4%87" target="_blank" rel="noreferrer">
+                <i class="bi bi-linkedin me-1"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h2 class="h4 fw-bold mb-2">Quick info</h2>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="text-secondary small">Email</div>
+                  <div class="fw-semibold">ivan.mustac@hyperisland.se</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="text-secondary small">Location</div>
+                  <div class="fw-semibold">Stockholm, Sweden</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-4" style="background: rgba(255,255,255,.85); border: 1px solid rgba(12,30,60,.08);">
+                  <div class="text-secondary small mb-1">Social</div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-outline-brand lift" href="https://www.linkedin.com/in/ivan-musta%C4%87" target="_blank" rel="noreferrer">
+                      <i class="bi bi-linkedin me-1"></i> LinkedIn
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>© <span id="year"></span> Ivan Mustac. All rights reserved.</div>
+      <div class="d-flex gap-3">
+        <a class="text-decoration-none" href="#top" style="color: var(--muted);">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================
+       Project Modals
+  ======================== -->
+
+  <!-- Modal 1: Vibes -->
+  <div class="modal fade" id="project1Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 1.25rem; overflow:hidden;">
+        <div class="modal-header border-0">
+          <div>
+            <h3 class="modal-title fw-bold mb-0">Vibes — Event Discovery App</h3>
+            <div class="text-secondary">UI/UX · Figma · Mobile prototype</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body pt-0">
+          <div id="p1Carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="assets/img/project-1/01.jpg" alt="Vibes screen 1">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-1/02.jpg" alt="Vibes screen 2">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-1/03.jpg" alt="Vibes screen 3">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#p1Carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#p1Carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <h4 class="h6 fw-bold">Overview</h4>
+            <p class="text-secondary">
+              Vibes is a mobile app concept that makes it easy to discover events in Stockholm.
+              The goal was to create a friendly, lightweight experience where users can quickly
+              see what’s happening near them without feeling overwhelmed.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">What I did</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Designed full UI for core flows and key screens.</li>
+                    <li>Created low-fi wireframes and evolved them into high-fi Figma designs.</li>
+                    <li>Built an interactive prototype with linked screens and user flows.</li>
+                    <li>Collaborated with a team of 3 across research, ideation & visual design.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">Highlights</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Clear navigation with simple event categories and filters.</li>
+                    <li>Soft, inviting visual language suited for social experiences.</li>
+                    <li>Mobile-first layout with attention to spacing and readability.</li>
+                    <li>Prototype ready for user testing and feedback sessions.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional external links; replace when you have them -->
+            <!--
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-brand text-white lift" href="YOUR_LIVE_LINK_HERE" target="_blank" rel="noreferrer">
+                View Prototype / Case Study
+              </a>
+              <a class="btn btn-outline-brand lift" href="YOUR_FIGMA_LINK_HERE" target="_blank" rel="noreferrer">
+                View in Figma
+              </a>
+            </div>
+            -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: KickCapital -->
+  <div class="modal fade" id="project2Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 1.25rem; overflow:hidden;">
+        <div class="modal-header border-0">
+          <div>
+            <h3 class="modal-title fw-bold mb-0">KickCapital — Rebranding Project</h3>
+            <div class="text-secondary">Branding · Visual identity · Figma</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body pt-0">
+          <div id="p2Carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="assets/img/project-2/01.jpg" alt="KickCapital brand book spread">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-2/02.jpg" alt="KickCapital logo & color exploration">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-2/03.jpg" alt="KickCapital web communication concepts">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#p2Carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#p2Carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <h4 class="h6 fw-bold">Overview</h4>
+            <p class="text-secondary">
+              KickCapital is an investment company that needed a refreshed, coherent brand identity.
+              As part of a Hyper Island client project, the goal was to create a flexible visual
+              system that could live across web, decks and other communication channels.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">What I did</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Developed a complete brand book covering logo usage and lockups.</li>
+                    <li>Defined typography scale, color systems & visual identity rules.</li>
+                    <li>Contributed to layouts and structure for future website communication.</li>
+                    <li>Translated client goals into a cohesive visual language in Figma.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">Highlights</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Clear brand system that can scale across digital and print.</li>
+                    <li>Balanced professional tone with an approachable visual style.</li>
+                    <li>Client-ready deliverables that support future web development.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional links -->
+            <!--
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-brand text-white lift" href="YOUR_CASE_STUDY_LINK_HERE" target="_blank" rel="noreferrer">
+                View Case Study
+              </a>
+            </div>
+            -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Alien World -->
+  <div class="modal fade" id="project3Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 1.25rem; overflow:hidden;">
+        <div class="modal-header border-0">
+          <div>
+            <h3 class="modal-title fw-bold mb-0">Exploring Digital Creativity — Alien World</h3>
+            <div class="text-secondary">Concept design · Digital art · Experimental</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body pt-0">
+          <div id="p3Carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="assets/img/project-3/01.jpg" alt="Alien world visual concept 1">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-3/02.jpg" alt="Alien world visual concept 2">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/img/project-3/03.jpg" alt="Alien world visual concept 3">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#p3Carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#p3Carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <h4 class="h6 fw-bold">Overview</h4>
+            <p class="text-secondary">
+              This project explored how different digital tools can come together to build an alien,
+              other-worldly environment. The focus was on experimentation—combining visuals, sound and
+              interaction to push beyond traditional UI work.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(30,136,255,.06); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">What I did</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Co-created an alien-themed digital world with a team of four.</li>
+                    <li>Worked with visuals created in Photoshop and TouchDesigner.</li>
+                    <li>Collaborated on augmented reality elements and sound generated in SuperCollider.</li>
+                    <li>Contributed to conceptual direction and visual environments.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-4" style="background: rgba(109,213,255,.10); border: 1px solid rgba(30,136,255,.12);">
+                  <div class="fw-bold mb-1">Highlights</div>
+                  <ul class="text-secondary mb-0">
+                    <li>Experimental workflow across multiple creative tools.</li>
+                    <li>Strong emphasis on mood, atmosphere and narrative feeling.</li>
+                    <li>Expanded my practice beyond product UI into immersive experiences.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional links -->
+            <!--
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-brand text-white lift" href="YOUR_CASE_STUDY_LINK_HERE" target="_blank" rel="noreferrer">
+                View Project
+              </a>
+            </div>
+            -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
